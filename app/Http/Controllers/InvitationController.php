@@ -59,25 +59,33 @@ class InvitationController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255',
-            'email' => 'nullable|email|max:255',
+            'attendance' => 'required|in:yes,no',
             'message' => 'required|string|max:1000',
         ]);
 
         if ($validator->fails()) {
-            return response()->json(['errors' => $validator->errors()], 422);
+            return response()->json([
+                'success' => false,
+                'message' => $validator->errors()->first(),
+                'errors' => $validator->errors()
+            ], 422);
         }
+
+        $isAttending = $request->attendance === 'yes';
 
         $wish = Wish::create([
             'name' => $request->name,
-            'email' => $request->email,
             'message' => $request->message,
-            'is_approved' => true, // Default to pending
+            'attendance' => $isAttending,
+            'is_approved' => true,
         ]);
 
         return response()->json([
             'success' => true,
-            'message' => 'Thank you for your wishes!',
-            'wish' => $wish
+            'message' => $isAttending
+                ? 'Terima kasih! Kami menantikan kehadiran Anda di hari bahagia kami.'
+                : 'Terima kasih atas doa dan ucapannya. Kami menghargai itu.',
+            'wish' => $wish,
         ]);
     }
 

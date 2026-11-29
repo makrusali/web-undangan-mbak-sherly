@@ -1699,31 +1699,68 @@
                 </div>
                 
                 <div class="grid lg:grid-cols-2 gap-10 max-w-5xl mx-auto px-4">
+                    <!-- Left: Combined Form -->
                     <div class="bg-white/60 backdrop-blur-md rounded-3xl p-6 md:p-8 shadow-xl border border-white/20" data-aos="fade-right">
-                        <h3 class="text-2xl font-great text-gray-800 mb-6">Tulis Doa & Harapan</h3>
+                        <h3 class="text-2xl font-great text-gray-800 mb-6">Konfirmasi Kehadiran</h3>
                         
-                        <form id="wishForm" class="space-y-4">
+                        <form id="wishForm" class="space-y-5">
                             @csrf
+                            
+                            <!-- Name -->
                             <div>
-                                <input type="text" id="wishName" name="name" placeholder="Nama Anda" required
-                                       class="w-full px-4 py-3 rounded-xl border border-(--primary-color)/20 bg-white/40 backdrop-blur-sm focus:border-(--primary-color) focus:ring-2 focus:ring-(--primary-color)/25 outline-none transition text-sm text-gray-800">
+                                <label class="block text-sm font-medium text-gray-700 mb-1.5">Nama Lengkap</label>
+                                <input type="text" id="wishName" name="name" 
+                                    value="{{ $guestName ?? '' }}" 
+                                    placeholder="Nama Anda" required
+                                    class="w-full px-4 py-3 rounded-xl border border-(--primary-color)/20 bg-white/40 backdrop-blur-sm focus:border-(--primary-color) focus:ring-2 focus:ring-(--primary-color)/25 outline-none transition text-sm text-gray-800">
                             </div>
+
+                            <!-- Attendance Status -->
                             <div>
-                                <input type="email" id="wishEmail" name="email" placeholder="Email Anda (opsional)"
-                                       class="w-full px-4 py-3 rounded-xl border border-(--primary-color)/20 bg-white/40 backdrop-blur-sm focus:border-(--primary-color) focus:ring-2 focus:ring-(--primary-color)/25 outline-none transition text-sm text-gray-800">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Apakah Anda akan hadir?</label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="attendance" value="yes" class="peer sr-only" required>
+                                        <div class="p-4 rounded-xl border-2 border-(--primary-color)/20 bg-white/40 backdrop-blur-sm text-center transition-all duration-300
+                                                    peer-checked:border-(--primary-color) peer-checked:bg-(--primary-color)/10 peer-checked:shadow-md hover:border-(--primary-color)/40">
+                                            <div class="text-3xl mb-1.5">🎉</div>
+                                            <div class="font-semibold text-gray-800 text-sm">Hadir</div>
+                                            <div class="text-[10px] text-gray-500 mt-0.5">Saya akan datang</div>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="attendance" value="no" class="peer sr-only" required>
+                                        <div class="p-4 rounded-xl border-2 border-(--primary-color)/20 bg-white/40 backdrop-blur-sm text-center transition-all duration-300
+                                                    peer-checked:border-gray-400 peer-checked:bg-gray-100/50 peer-checked:shadow-md hover:border-gray-300">
+                                            <div class="text-3xl mb-1.5">🙏</div>
+                                            <div class="font-semibold text-gray-800 text-sm">Tidak Hadir</div>
+                                            <div class="text-[10px] text-gray-500 mt-0.5">Maaf, tidak bisa datang</div>
+                                        </div>
+                                    </label>
+                                </div>
                             </div>
+
+                            <!-- Message -->
                             <div>
-                                <textarea id="wishMessage" name="message" rows="4" placeholder="Tuliskan pesan bahagia dan doa terbaik Anda di sini..." required
-                                          class="w-full px-4 py-3 rounded-xl border border-(--primary-color)/20 bg-white/40 backdrop-blur-sm focus:border-(--primary-color) focus:ring-2 focus:ring-(--primary-color)/25 outline-none transition resize-none text-sm text-gray-800"></textarea>
+                                <label class="block text-sm font-medium text-gray-700 mb-1.5">Doa & Ucapan</label>
+                                <textarea id="wishMessage" name="message" rows="4" 
+                                        placeholder="Tuliskan doa dan ucapan terbaik Anda..." required
+                                        class="w-full px-4 py-3 rounded-xl border border-(--primary-color)/20 bg-white/40 backdrop-blur-sm focus:border-(--primary-color) focus:ring-2 focus:ring-(--primary-color)/25 outline-none transition resize-none text-sm text-gray-800"></textarea>
                             </div>
+
+                            <!-- Submit -->
                             <button type="submit" id="submitWishBtn"
-                                    class="w-full py-3 bg-gradient-custom text-white font-medium rounded-xl hover:shadow-lg hover:scale-[1.01] transition-all duration-300">
-                                <span class="btn-text">Kirim Ucapan</span>
+                                    class="w-full py-3.5 bg-gradient-custom text-white font-medium rounded-xl hover:shadow-lg hover:scale-[1.01] transition-all duration-300 flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5 wish-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <span class="btn-text">Kirim Konfirmasi & Doa</span>
                                 <span class="btn-loading hidden">Mengirim...</span>
                             </button>
                         </form>
                     </div>
                     
+                    <!-- Right: Wishes List -->
                     <div class="bg-white/60 backdrop-blur-md rounded-3xl p-6 md:p-8 shadow-xl border border-white/20 flex flex-col" data-aos="fade-left">
                         <h3 class="text-2xl font-great text-gray-800 mb-6">Ucapan Terbaru</h3>
                         
@@ -1736,7 +1773,24 @@
                                     </div>
                                     <div class="flex-1 min-w-0">
                                         <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
-                                            <h4 class="font-semibold text-gray-800 text-sm truncate max-w-37.5">{{ $wish->name }}</h4>
+                                            <div class="flex items-center gap-2 min-w-0">
+                                                <h4 class="font-semibold text-gray-800 text-sm truncate max-w-37.5">{{ $wish->name }}</h4>
+                                                @if($wish->attendance === true)
+                                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-100/70 text-green-700 text-[10px] font-semibold shrink-0">
+                                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                                                        </svg>
+                                                        Hadir
+                                                    </span>
+                                                @else
+                                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-gray-100/70 text-gray-500 text-[10px] font-semibold shrink-0">
+                                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
+                                                        </svg>
+                                                        Tidak Hadir
+                                                    </span>
+                                                @endif
+                                            </div>
                                             <span class="text-[10px] text-gray-400 font-medium">{{ $wish->created_at->diffForHumans() }}</span>
                                         </div>
                                         <p class="text-gray-600 text-sm wrap-break-word whitespace-pre-wrap leading-relaxed">{{ $wish->message }}</p>
@@ -2186,15 +2240,23 @@
                 startWeddingCountdown();
             @endif
 
+            const guestName = '{{ $guestName ?? "" }}';
+            if (guestName && $('#wishName').val().trim() === '') {
+                $('#wishName').val(guestName);
+            }
+
+            // Submit combined form
             $('#wishForm').on('submit', function(event) {
                 event.preventDefault();
                 
                 const submitButton = $('#submitWishBtn');
                 const btnText = submitButton.find('.btn-text');
                 const btnLoading = submitButton.find('.btn-loading');
+                const icon = submitButton.find('.wish-icon');
                 
                 btnText.addClass('hidden');
                 btnLoading.removeClass('hidden');
+                icon.addClass('hidden');
                 submitButton.prop('disabled', true);
 
                 $.ajax({
@@ -2202,7 +2264,7 @@
                     method: 'POST',
                     data: {
                         name: $('#wishName').val(),
-                        email: $('#wishEmail').val(),
+                        attendance: $('input[name="attendance"]:checked').val(),
                         message: $('#wishMessage').val(),
                         _token: '{{ csrf_token() }}'
                     },
@@ -2210,14 +2272,17 @@
                         if (res.success) {
                             Swal.fire({
                                 icon: 'success',
-                                text: 'Terima kasih banyak atas pesan bahagia dan doanya.',
+                                title: 'Terima Kasih!',
+                                text: res.message || 'Konfirmasi kehadiran dan doa Anda telah kami terima.',
                                 showConfirmButton: false,
                                 timer: 2500,
                             });
                             
-                            $('#wishName').val('');
-                            $('#wishEmail').val('');
-                            $('#wishMessage').val('');
+                            $('#wishForm')[0].reset();
+                            
+                            if (guestName) {
+                                $('#wishName').val(guestName);
+                            }
                             
                             reloadWishesFeed();
                         }
@@ -2225,13 +2290,14 @@
                     error: function(err) {
                         Swal.fire({
                             icon: 'error',
-                            text: err.responseJSON?.message || 'Terjadi gangguan saat mengirim doa. Coba kembali beberapa saat.',
+                            text: err.responseJSON?.message || 'Terjadi gangguan saat mengirim. Coba kembali beberapa saat.',
                             confirmButtonText: 'Kembali'
                         });
                     },
                     complete: function() {
                         btnText.removeClass('hidden');
                         btnLoading.addClass('hidden');
+                        icon.removeClass('hidden');
                         submitButton.prop('disabled', false);
                     }
                 });
@@ -2273,19 +2339,41 @@
                             }
                             
                             const initials = item.name.charAt(0).toUpperCase();
+
+                            let attendanceBadge = '';
+                            if (item.attendance === true) {
+                                attendanceBadge = `
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-100/70 text-green-700 text-[10px] font-semibold shrink-0">
+                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                                        </svg>
+                                        Hadir
+                                    </span>`;
+                            } else if (item.attendance === false) {
+                                attendanceBadge = `
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-gray-100/70 text-gray-500 text-[10px] font-semibold shrink-0">
+                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
+                                        </svg>
+                                        Tidak Hadir
+                                    </span>`;
+                            }
                             
                             wishesList.append(`
-                                <div class="bg-gray-50/50 rounded-2xl p-4 border border-gray-100" data-aos="fade-up">
-                                    <div class="flex items-start gap-4">
-                                        <div class="w-10 h-10 rounded-full bg-gradient-custom flex items-center justify-center text-white font-semibold flex-shrink-0 text-sm">
+                                <div class="bg-white/40 backdrop-blur-sm rounded-2xl p-4 border border-white/10" data-aos="fade-up">
+                                    <div class="flex items-start gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-gradient-custom flex items-center justify-center text-white font-semibold shrink-0 text-sm">
                                             <span>${initials}</span>
                                         </div>
                                         <div class="flex-1 min-w-0">
-                                            <div class="flex items-center justify-between mb-1 gap-2 flex-wrap">
-                                                <h4 class="font-semibold text-gray-800 text-sm truncate max-w-[150px]">${item.name}</h4>
+                                            <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
+                                                <div class="flex items-center gap-2 min-w-0">
+                                                    <h4 class="font-semibold text-gray-800 text-sm truncate max-w-37.5">${item.name}</h4>
+                                                    ${attendanceBadge}
+                                                </div>
                                                 <span class="text-[10px] text-gray-400 font-medium">${relativeTime}</span>
                                             </div>
-                                            <p class="text-gray-600 text-sm break-words whitespace-pre-wrap leading-relaxed">${item.message}</p>
+                                            <p class="text-gray-600 text-sm wrap-break-word whitespace-pre-wrap leading-relaxed">${item.message}</p>
                                         </div>
                                     </div>
                                 </div>

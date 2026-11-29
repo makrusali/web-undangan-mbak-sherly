@@ -24,6 +24,12 @@ class WishController extends Controller
                 case 'pending':
                     $query->where('is_approved', false);
                     break;
+                case 'attending':
+                    $query->where('attendance', true);
+                    break;
+                case 'not-attending':
+                    $query->where('attendance', false);
+                    break;
             }
         }
 
@@ -41,8 +47,17 @@ class WishController extends Controller
         $totalWishes = Wish::count();
         $approvedWishes = Wish::where('is_approved', true)->count();
         $pendingWishes = Wish::where('is_approved', false)->count();
+        $attendingCount = Wish::where('attendance', true)->count();
+        $notAttendingCount = Wish::where('attendance', false)->count();
 
-        return view('pages.wishes.index', compact('wishes', 'totalWishes', 'approvedWishes', 'pendingWishes'));
+        return view('pages.wishes.index', compact(
+            'wishes',
+            'totalWishes',
+            'approvedWishes',
+            'pendingWishes',
+            'attendingCount',
+            'notAttendingCount'
+        ));
     }
 
     /**

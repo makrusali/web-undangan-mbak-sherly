@@ -10,11 +10,13 @@ class Wish extends Model
         'name',
         'email',
         'message',
+        'attendance',
         'is_approved',
     ];
 
     protected $casts = [
         'is_approved' => 'boolean',
+        'attendance' => 'boolean',
     ];
 
     public function scopeApproved($query)
@@ -22,15 +24,13 @@ class Wish extends Model
         return $query->where('is_approved', true);
     }
 
-    public function scopePending($query)
+    public function scopeAttending($query)
     {
-        return $query->where('is_approved', false);
+        return $query->where('attendance', true);
     }
 
-    public function getShortMessageAttribute($length = 100)
+    public function scopeNotAttending($query)
     {
-        return strlen($this->message) > $length
-            ? substr($this->message, 0, $length) . '...'
-            : $this->message;
+        return $query->where('attendance', false);
     }
 }
